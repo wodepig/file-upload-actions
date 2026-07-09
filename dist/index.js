@@ -95882,6 +95882,7 @@ async function zipDirectory(sourceDir, outputDir, fileName) {
 
 
 
+
 class CiCdClient {
     config;
     constructor(config) {
@@ -95900,6 +95901,13 @@ class CiCdClient {
     }
 }
 async function uploadObject(filePath, upload) {
+    core.setSecret(upload.uploadUrl);
+    for (const value of Object.values(upload.headers ?? {})) {
+        core.setSecret(value);
+    }
+    for (const value of Object.values(upload.fields ?? {})) {
+        core.setSecret(value);
+    }
     if (upload.method === 'PUT') {
         const response = await fetch(upload.uploadUrl, {
             method: 'PUT',
@@ -96251,6 +96259,8 @@ async function runElectronRelease(config, client, artifactPath) {
 }
 async function main() {
     const config = readConfig();
+    core.setSecret(config.apiBaseUrl);
+    core.setSecret(config.apiToken);
     const fileName = config.fileName || defaultZipName(config);
     const artifactPath = await zipDirectory(config.sourceDir, config.outputDir, fileName);
     const client = new CiCdClient(config);

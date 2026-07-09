@@ -150,6 +150,9 @@ async function runElectronRelease(config: ActionConfig, client: CiCdClient, arti
 
 async function main(): Promise<void> {
   const config = readConfig();
+  core.setSecret(config.apiBaseUrl);
+  core.setSecret(config.apiToken);
+
   const fileName = config.fileName || defaultZipName(config);
   const artifactPath = await zipDirectory(config.sourceDir, config.outputDir, fileName);
   const client = new CiCdClient(config);

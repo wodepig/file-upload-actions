@@ -1,11 +1,15 @@
 name: Demo File Release
 
 on:
+  # workflow_dispatch means this workflow is started manually from the GitHub Actions page.
   workflow_dispatch:
     inputs:
+      # This value is shown when you click "Run workflow".
+      # It is passed to the publish action as the release version.
       version:
         description: "Release version"
         required: false
+        # If you leave the field empty, this value is used.
         default: "0.0.1"
 
 jobs:
@@ -24,7 +28,7 @@ jobs:
           date -u +"%Y-%m-%dT%H:%M:%SZ" > demo-output/file/build-time.txt
 
       - name: Publish file release
-        uses: ./
+        uses: wodepig/file-upload-actions@latest
         with:
           api_base_url: ${{ vars.CI_API_BASE_URL }}
           api_token: ${{ secrets.CI_API_TOKEN }}

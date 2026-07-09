@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import * as core from '@actions/core';
 import path from 'node:path';
 import { ActionConfig } from './types.js';
 
@@ -29,6 +30,14 @@ export async function uploadObject(
     fields?: Record<string, string>;
   }
 ): Promise<void> {
+  core.setSecret(upload.uploadUrl);
+  for (const value of Object.values(upload.headers ?? {})) {
+    core.setSecret(value);
+  }
+  for (const value of Object.values(upload.fields ?? {})) {
+    core.setSecret(value);
+  }
+
   if (upload.method === 'PUT') {
     const response = await fetch(upload.uploadUrl, {
       method: 'PUT',

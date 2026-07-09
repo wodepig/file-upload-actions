@@ -4,14 +4,16 @@
 
 - `file-release.yml`: 普通文件项目发布。
 - `electron-release.yml`: Electron 项目发布，并自动发现 `latest.yml` 和 `.blockmap`。
+- `nuxt4-file-release.yml`: Nuxt 4 项目构建后，以普通 `file` 类型发布 `.output`。
 
 ## 使用方式
 
-把需要的示例复制到你的仓库：
+把需要的示例复制到业务仓库：
 
 ```text
 .github/workflows/file-release.yml
 .github/workflows/electron-release.yml
+.github/workflows/nuxt4-file-release.yml
 ```
 
 然后在仓库 Settings 中配置：
@@ -24,8 +26,14 @@ Secrets:
   CI_API_TOKEN=ci_xxx
 ```
 
-如果这些 workflow 放在当前 Action 仓库里运行，`uses: ./` 可以直接使用。如果放到业务仓库里，需要改成你的 Action 地址，例如：
+示例固定使用你的 Action 仓库：
 
 ```yaml
-uses: your-org/file-upload-actions@v1
+uses: wodepig/file-upload-actions@latest
+```
+
+如果要在本仓库开发调试未发布版本，可以临时改成：
+
+```yaml
+uses: ./
 ```
