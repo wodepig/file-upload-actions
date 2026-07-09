@@ -16,9 +16,9 @@ prepare -> upload -> complete
 在业务仓库 workflow 中引用：
 
 ```yaml
-- uses: wodepig/file-upload-actions@latest
+- uses: xxdlovo/file-upload-actions@main
   with:
-    api_base_url: ${{ vars.CI_API_BASE_URL }}
+    api_base_url: ${{ secrets.CI_API_BASE_URL }}
     api_token: ${{ secrets.CI_API_TOKEN }}
     type: file
     slug: resource-pack
@@ -32,10 +32,8 @@ prepare -> upload -> complete
 需要在业务仓库 Settings 中配置：
 
 ```text
-Variables:
-  CI_API_BASE_URL=https://your-domain
-
 Secrets:
+  CI_API_BASE_URL=https://your-domain
   CI_API_TOKEN=ci_xxx
 ```
 
@@ -60,7 +58,7 @@ jobs:
 
       - uses: wodepig/file-upload-actions@latest
         with:
-          api_base_url: ${{ vars.CI_API_BASE_URL }}
+          api_xxdlovo/file-upload-actions@mainURL }}
           api_token: ${{ secrets.CI_API_TOKEN }}
           type: file
           slug: resource-pack
@@ -78,7 +76,7 @@ jobs:
 ```yaml
 - uses: wodepig/file-upload-actions@latest
   with:
-    api_base_url: ${{ vars.CI_API_BASE_URL }}
+    api_xxdlovo/file-upload-actions@mainURL }}
     api_token: ${{ secrets.CI_API_TOKEN }}
     type: electron
     slug: my-app
@@ -129,7 +127,7 @@ Nuxt 4 构建后通常发布 `.output` 目录：
 - name: Publish Nuxt 4 build output
   uses: wodepig/file-upload-actions@latest
   with:
-    api_base_url: ${{ vars.CI_API_BASE_URL }}
+    api_xxdlovo/file-upload-actions@mainURL }}
     api_token: ${{ secrets.CI_API_TOKEN }}
     type: file
     slug: nuxt4-app

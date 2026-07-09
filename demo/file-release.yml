@@ -28,9 +28,9 @@ jobs:
           date -u +"%Y-%m-%dT%H:%M:%SZ" > demo-output/file/build-time.txt
 
       - name: Publish file release
-        uses: wodepig/file-upload-actions@latest
+        uses: xxdlovo/file-upload-actions@main
         with:
-          api_base_url: ${{ vars.CI_API_BASE_URL }}
+          api_base_url: ${{ secrets.CI_API_BASE_URL }}
           api_token: ${{ secrets.CI_API_TOKEN }}
           type: file
           slug: resource-pack

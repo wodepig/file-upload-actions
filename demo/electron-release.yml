@@ -33,9 +33,9 @@ jobs:
           echo "demo blockmap" > demo-output/electron/demo-electron.zip.blockmap
 
       - name: Publish Electron release
-        uses: wodepig/file-upload-actions@latest
+        uses: xxdlovo/file-upload-actions@main
         with:
-          api_base_url: ${{ vars.CI_API_BASE_URL }}
+          api_base_url: ${{ secrets.CI_API_BASE_URL }}
           api_token: ${{ secrets.CI_API_TOKEN }}
           type: electron
           slug: my-app

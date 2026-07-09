@@ -19,17 +19,15 @@
 然后在仓库 Settings 中配置：
 
 ```text
-Variables:
-  CI_API_BASE_URL=https://your-domain
-
 Secrets:
+  CI_API_BASE_URL=https://your-domain
   CI_API_TOKEN=ci_xxx
 ```
 
 示例固定使用你的 Action 仓库：
 
 ```yaml
-uses: wodepig/file-upload-actions@latest
+uses: xxdlovo/file-upload-actions@main
 ```
 
 如果要在本仓库开发调试未发布版本，可以临时改成：
