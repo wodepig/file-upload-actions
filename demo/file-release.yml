@@ -1,0 +1,38 @@
+name: Demo File Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version"
+        required: false
+        default: "0.0.1"
+
+jobs:
+  publish-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare demo files
+        shell: bash
+        run: |
+          mkdir -p demo-output/file
+          echo "hello file release" > demo-output/file/hello.txt
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > demo-output/file/build-time.txt
+
+      - name: Publish file release
+        uses: ./
+        with:
+          api_base_url: ${{ vars.CI_API_BASE_URL }}
+          api_token: ${{ secrets.CI_API_TOKEN }}
+          type: file
+          slug: resource-pack
+          source_dir: demo-output/file
+          version: ${{ inputs.version }}
+          channel: stable
+          environment: prod
+          publish: true
+          release_notes: "Demo file release from GitHub Actions"

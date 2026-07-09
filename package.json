@@ -1,0 +1,28 @@
+{
+  "name": "file-upload-actions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action for packaging directories and publishing releases through the CI/CD API.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/clean-dist.mjs && ncc build lib/index.js -o dist --source-map",
+    "check": "tsc --noEmit",
+    "test:local": "node scripts/run-local-test.mjs"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/glob": "^0.5.0",
+    "archiver": "^7.0.1",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^20.19.8",
+    "@vercel/ncc": "^0.38.3",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

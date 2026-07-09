@@ -1,0 +1,48 @@
+name: Demo Electron Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version"
+        required: false
+        default: "0.0.1"
+
+jobs:
+  publish-electron:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare demo Electron files
+        shell: bash
+        run: |
+          mkdir -p demo-output/electron
+          echo "hello electron release" > demo-output/electron/app.txt
+          cat > demo-output/electron/latest.yml <<'EOF'
+          version: ${{ inputs.version }}
+          path: demo-electron.zip
+          sha512: demo
+          EOF
+          echo "demo blockmap" > demo-output/electron/demo-electron.zip.blockmap
+
+      - name: Publish Electron release
+        uses: ./
+        with:
+          api_base_url: ${{ vars.CI_API_BASE_URL }}
+          api_token: ${{ secrets.CI_API_TOKEN }}
+          type: electron
+          slug: my-app
+          source_dir: demo-output/electron
+          version: ${{ inputs.version }}
+          build_number: ${{ github.run_number }}
+          channel: latest
+          platform: win32
+          arch: x64
+          package_type: full
+          targets: '[{"platform":"win32","arch":"x64"}]'
+          electron_auto_detect_files: true
+          publish: true
+          release_notes: "Demo Electron release from GitHub Actions"

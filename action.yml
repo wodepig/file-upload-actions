@@ -1,0 +1,92 @@
+name: "CI/CD File Upload"
+description: "Zip a directory, upload it through the CI/CD API, and optionally publish the release."
+author: "file-upload-actions"
+inputs:
+  api_base_url:
+    description: "Base URL of the CI/CD API, for example https://example.com"
+    required: true
+  api_token:
+    description: "CI API token. Prefer passing secrets.CI_API_TOKEN."
+    required: true
+  type:
+    description: "Release type: electron or file."
+    required: true
+    default: "file"
+  slug:
+    description: "Electron app slug or normal file project slug."
+    required: true
+  source_dir:
+    description: "Directory to compress and upload."
+    required: true
+  version:
+    description: "Release version. When empty, the server auto-increments."
+    required: false
+  build_number:
+    description: "Electron build number."
+    required: false
+  channel:
+    description: "Release channel. When empty, the server default is used."
+    required: false
+  environment:
+    description: "Normal file environment."
+    required: false
+    default: "prod"
+  publish:
+    description: "Whether to publish after registering uploaded metadata."
+    required: false
+    default: "true"
+  release_notes:
+    description: "Release notes."
+    required: false
+  storage_config_id:
+    description: "Storage config ID."
+    required: false
+  output_dir:
+    description: "Directory used for the generated zip."
+    required: false
+    default: ".tmp/releases"
+  file_name:
+    description: "Generated zip file name. Defaults to <slug>-<version-or-run-id>.zip."
+    required: false
+  visibility:
+    description: "Normal file visibility: signed or public."
+    required: false
+    default: "signed"
+  force_update:
+    description: "Electron force update flag."
+    required: false
+    default: "false"
+  platform:
+    description: "Electron platform for the generated full package."
+    required: false
+    default: "win32"
+  arch:
+    description: "Electron architecture for the generated full package."
+    required: false
+    default: "x64"
+  package_type:
+    description: "Electron package type for the generated zip."
+    required: false
+    default: "full"
+  targets:
+    description: "Electron publish targets JSON array, for example [{\"platform\":\"win32\",\"arch\":\"x64\"}]."
+    required: false
+  electron_extra_files:
+    description: "Optional JSON array or newline list of Electron delta/blockmap/metadata files to upload together with the generated zip."
+    required: false
+  electron_auto_detect_files:
+    description: "When true, scans source_dir for Electron differential metadata files such as *.blockmap and *.yml."
+    required: false
+    default: "false"
+outputs:
+  version_id:
+    description: "Created or reused release version ID."
+  version:
+    description: "Release version returned by the server."
+  artifact_path:
+    description: "Generated zip path."
+  published:
+    description: "Whether the API returned a published object."
+runs:
+  using: "node20"
+  main: "dist/index.js"
